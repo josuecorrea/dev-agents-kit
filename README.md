@@ -30,10 +30,6 @@ Experimental. O controle de fluxo foi testado com `claude`, `gh` e `dotnet`
 simulados. Ainda não foi validado de ponta a ponta contra o Claude Code, o `gh`
 e o GitHub Actions reais. Comece com `AUTO_MERGE=0`.
 
-## Instalação
-
-Veja o passo a passo em [`README-kit.md`](README-kit.md).
-
 ## Licença
 
 MIT
