@@ -1,3 +1,45 @@
+# dev-agents-kit
+
+Kit para automatizar o ciclo de desenvolvimento com o Claude Code: você passa
+uma tarefa e ela é planejada, implementada, validada e vira um Pull Request,
+sem perguntas no meio do caminho.
+
+## Como funciona
+
+- **Agentes** (`.claude/agents/`): planner, coder, validator, debugger e
+  releaser, cada um com contexto isolado e ferramentas restritas.
+- **Skills** (`.claude/skills/`): convenções de código, segurança de migrations,
+  planejamento de cards e diagnóstico de build.
+- **Hooks** (`.claude/hooks/`): bloqueiam comandos perigosos (push, merge,
+  edição de arquivos protegidos) mesmo em modo automático.
+- **Orquestrador** (`scripts/dev-flow.sh`): roda tudo em um git worktree
+  isolado, com gates de build e testes em shell, e abre o PR.
+- **GitHub Actions**: CI obrigatório, auto-merge, release-please e deploy por
+  SSH com health check e rollback.
+
+## Segurança do merge automático
+
+O merge só é armado quando o risco planejado é baixo, o validator aprova e o
+diff não toca áreas sensíveis (migrations, autenticação, CI, código fiscal ou
+financeiro). Fora disso, o PR abre com a label `needs-human`. Se o fluxo não
+convergir, abre como draft com `agent-failed`.
+
+## Status
+
+Experimental. O controle de fluxo foi testado com `claude`, `gh` e `dotnet`
+simulados. Ainda não foi validado de ponta a ponta contra o Claude Code, o `gh`
+e o GitHub Actions reais. Comece com `AUTO_MERGE=0`.
+
+## Instalação
+
+Veja o passo a passo em [`README-kit.md`](README-kit.md).
+
+## Licença
+
+MIT
+
+
+
 # Kit: fluxo de desenvolvimento com agentes (Claude Code)
 
 Do card ao PR com auto-merge, release e deploy. O documento que explica o desenho está no Claude Docs; este arquivo é só o passo a passo de instalação.
